@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChemLab THPT — Bảng Tuần Hoàn Tương Tác & Học Tập Hóa Học</title>
+
+    <!-- Google Fonts: Be Vietnam Pro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Be Vietnam Pro", "system-ui", "sans-serif"]
+            }
+          }
+        }
+      };
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-cyan-200 selection:text-blue-900">
+    <!-- NAVBAR -->
+    <header class="sticky top-0 z-40 glass-card border-b border-sky-100 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        <a href="#home" class="flex items-center gap-2.5 group shrink-0">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-600 via-sky-500 to-cyan-400 text-white flex items-center justify-center shadow-md group-hover:rotate-6 transition-transform">
+            <i data-lucide="atom" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <span class="font-extrabold text-lg tracking-tight text-slate-900 block leading-none">
+              Chem<span class="text-cyan-600">Lab</span>
+            </span>
+            <span class="text-[11px] font-semibold text-slate-500" data-i18n="brand.subtitle">Hóa học THPT Tương tác</span>
+          </div>
+        </a>
+
+        <!-- Menu kiểu biểu tượng phía trên + chữ in hoa phía dưới, ngăn cách bởi vạch dọc -->
+        <nav class="hidden md:flex items-center">
+          <a href="#home" class="sukiya-nav-item group">
+            <i data-lucide="home" class="w-5 h-5 text-cyan-600 group-hover:text-blue-600 transition-colors"></i>
+            <span data-i18n="nav.home">TRANG CHỦ</span>
+          </a>
+          <span class="sukiya-nav-divider" aria-hidden="true"></span>
+          <a href="#elements-section" class="sukiya-nav-item group">
+            <i data-lucide="atom" class="w-5 h-5 text-cyan-600 group-hover:text-blue-600 transition-colors"></i>
+            <span data-i18n="nav.elements">NGUYÊN TỐ QUANH TA</span>
+          </a>
+          <span class="sukiya-nav-divider" aria-hidden="true"></span>
+          <a href="#portfolio-section" class="sukiya-nav-item group">
+            <i data-lucide="folder-kanban" class="w-5 h-5 text-cyan-600 group-hover:text-blue-600 transition-colors"></i>
+            <span data-i18n="nav.portfolio">PORTFOLIO NGUYÊN TỐ</span>
+          </a>
+        </nav>
+
+        <!-- Nút chuyển Sáng/Tối + Chuyển ngôn ngữ EN/VN -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            id="theme-toggle-btn"
+            class="w-9 h-9 rounded-full border border-sky-200 bg-white/90 text-slate-700 hover:border-cyan-500 hover:text-cyan-600 flex items-center justify-center transition-colors cursor-pointer shadow-xs"
+            aria-label="Chuyển chế độ Sáng / Tối"
+            title="Chế độ Sáng / Tối"
+          >
+            <i data-lucide="moon" id="theme-icon-moon" class="w-4 h-4"></i>
+            <i data-lucide="sun" id="theme-icon-sun" class="w-4 h-4 hidden"></i>
+          </button>
+
+
+
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            class="md:hidden p-2 rounded-xl bg-white border border-slate-200 text-slate-700 cursor-pointer"
+            aria-label="Mở menu"
+          >
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Đường viền nhấn xanh lam – ngọc lam phía dưới thanh điều hướng -->
+      <div class="h-1 w-full bg-gradient-to-r from-blue-600 via-cyan-500 to-sky-400"></div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden md:hidden border-t border-sky-100 bg-white px-4 py-3 space-y-2 text-sm font-semibold">
+        <a href="#home" class="block py-2 px-3 rounded-lg hover:bg-sky-50 text-slate-700" data-i18n="nav.home">Trang chủ</a>
+        <a href="#elements-section" class="block py-2 px-3 rounded-lg hover:bg-sky-50 text-slate-700" data-i18n="nav.elements">Nguyên tố quanh ta</a>
+        <a href="#portfolio-section" class="block py-2 px-3 rounded-lg hover:bg-sky-50 text-slate-700" data-i18n="nav.portfolio">Portfolio nguyên tố</a>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+      <!-- VIEW 1: LANDING PAGE + BẢNG 15 NGUYÊN TỐ + 6 PORTFOLIO -->
+      <div id="home-view">
+        <!-- HERO SECTION -->
+        <section id="home" class="relative overflow-hidden hero-bg-molecular border-b border-sky-100">
+          <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-22 text-center">
+            <div class="space-y-6 flex flex-col items-center">
+              <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-tight max-w-4xl" data-i18n-html="hero.title">
+                Khám phá <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-cyan-500 to-sky-600">Bảng Tuần Hoàn</span> theo cách trực quan &amp; sinh động
+              </h1>
+
+              <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl" data-i18n="hero.desc">
+                Biến những con số và kí hiệu hóa học khô khan thành trải nghiệm tương tác đa giác quan với video ngắn, hình ảnh đời sống, mô hình nguyên tử 3D xoay tự do, thí nghiệm an toàn và trắc nghiệm trực quan.
+              </p>
+
+              <div class="flex flex-wrap items-center justify-center gap-3.5 pt-2">
+                <a
+                  href="#elements-section"
+                  class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 text-white font-bold text-sm shadow-lg shadow-cyan-500/25 transition-all"
+                >
+                  <i data-lucide="grid" class="w-4 h-4"></i>
+                  <span data-i18n="hero.ctaPeriodic">Khám phá Bảng tuần hoàn</span>
+                </a>
+                <a
+                  href="#portfolio-section"
+                  class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white hover:bg-amber-50 text-slate-800 border-2 border-amber-300 font-bold text-sm shadow-sm transition-all"
+                >
+                  <i data-lucide="folder-kanban" class="w-4 h-4 text-amber-600"></i>
+                  <span data-i18n="hero.ctaPortfolio">Xem Portfolio nguyên tố</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- GIỚI THIỆU 5 KHU VỰC KHÁM PHÁ -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div class="text-center max-w-2xl mx-auto mb-8">
+            <span class="text-xs font-bold uppercase tracking-wider text-cyan-600" data-i18n="areas.eyebrow">Cấu trúc profile nguyên tố</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1" data-i18n="areas.title">5 Khu vực khám phá chuyên sâu</h2>
+            <p class="text-sm text-slate-600 mt-2" data-i18n="areas.subtitle">Khi chọn bất kỳ ô nguyên tố nào, học sinh sẽ mở ra hành trình học tập toàn diện gồm 5 khu vực tương tác.</p>
+          </div>
+
+          <div id="areas-carousel" class="relative select-none" aria-roledescription="carousel" aria-label="5 Khu vực khám phá chuyên sâu">
+            <div class="areas-carousel-stage">
+              <article class="areas-slide bg-white rounded-3xl p-6 sm:p-8 border border-sky-100 shadow-sm" data-index="0">
+                <div class="flex items-center justify-between gap-3 mb-4">
+                  <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                    <i data-lucide="play-circle" class="w-6 h-6"></i>
+                  </div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-blue-50 text-blue-700">Khu vực 1/5</span>
+                </div>
+                <h3 class="font-extrabold text-lg sm:text-xl text-slate-900">1. Video 30–60 giây</h3>
+                <p class="text-sm text-slate-600 mt-2 leading-relaxed">Súc tích, dễ hiểu về vai trò, đặc điểm và ứng dụng thực tế của từng nguyên tố trong tự nhiên và đời sống.</p>
+              </article>
+
+              <article class="areas-slide bg-white rounded-3xl p-6 sm:p-8 border border-sky-100 shadow-sm" data-index="1">
+                <div class="flex items-center justify-between gap-3 mb-4">
+                  <div class="w-12 h-12 rounded-2xl bg-cyan-50 text-cyan-600 flex items-center justify-center">
+                    <i data-lucide="images" class="w-6 h-6"></i>
+                  </div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-cyan-50 text-cyan-700">Khu vực 2/5</span>
+                </div>
+                <h3 class="font-extrabold text-lg sm:text-xl text-slate-900">2. Hình ảnh ứng dụng</h3>
+                <p class="text-sm text-slate-600 mt-2 leading-relaxed">Hình ảnh nguyên tố trong đời sống, sản phẩm công nghiệp – dân dụng kèm chú thích trực quan, rõ ràng.</p>
+              </article>
+
+              <article class="areas-slide bg-white rounded-3xl p-6 sm:p-8 border border-sky-100 shadow-sm" data-index="2">
+                <div class="flex items-center justify-between gap-3 mb-4">
+                  <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center">
+                    <i data-lucide="atom" class="w-6 h-6"></i>
+                  </div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-50 text-sky-700">Khu vực 3/5</span>
+                </div>
+                <h3 class="font-extrabold text-lg sm:text-xl text-slate-900">3. Mô hình nguyên tử</h3>
+                <p class="text-sm text-slate-600 mt-2 leading-relaxed">Hạt nhân p, n và các lớp electron phân bố trực quan, hỗ trợ xoay 3D tự do để quan sát cấu tạo nguyên tử.</p>
+              </article>
+
+              <article class="areas-slide bg-white rounded-3xl p-6 sm:p-8 border border-sky-100 shadow-sm" data-index="3">
+                <div class="flex items-center justify-between gap-3 mb-4">
+                  <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                    <i data-lucide="flask-conical" class="w-6 h-6"></i>
+                  </div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-50 text-amber-700">Khu vực 4/5</span>
+                </div>
+                <h3 class="font-extrabold text-lg sm:text-xl text-slate-900">4. Thí nghiệm</h3>
+                <p class="text-sm text-slate-600 mt-2 leading-relaxed">Trình bày đầy đủ dụng cụ, hiện tượng, giải thích khoa học và cảnh báo an toàn khi thực hành thí nghiệm.</p>
+              </article>
+
+              <article class="areas-slide bg-white rounded-3xl p-6 sm:p-8 border border-sky-100 shadow-sm" data-index="4">
+                <div class="flex items-center justify-between gap-3 mb-4">
+                  <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                    <i data-lucide="help-circle" class="w-6 h-6"></i>
+                  </div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-50 text-emerald-700">Khu vực 5/5</span>
+                </div>
+                <h3 class="font-extrabold text-lg sm:text-xl text-slate-900">5. Câu hỏi tương tác</h3>
+                <p class="text-sm text-slate-600 mt-2 leading-relaxed">Trắc nghiệm 4 đáp án, kiểm tra đúng/sai ngay lập tức và xem phần giải thích chi tiết để củng cố kiến thức.</p>
+              </article>
+            </div>
+
+            <!-- Nút điều hướng trái / phải -->
+            <button type="button" id="areas-prev" class="areas-nav-btn areas-nav-prev" aria-label="Khu vực trước">
+              <i data-lucide="chevron-left" class="w-5 h-5"></i>
+            </button>
+            <button type="button" id="areas-next" class="areas-nav-btn areas-nav-next" aria-label="Khu vực tiếp theo">
+              <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </button>
+
+            <!-- Thanh chấm điều hướng -->
+            <div id="areas-carousel-dots" class="flex items-center justify-center gap-2 mt-6"></div>
+          </div>
+        </section>
+
+        <!-- SECTION 1: NGUYÊN TỐ QUANH TA (BẢNG TUẦN HOÀN 4 CHU KÌ ĐẦU) -->
+        <section id="elements-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 scroll-mt-20">
+          <div class="bg-white rounded-3xl border border-sky-100 shadow-sm p-6 md:p-8 space-y-6">
+            <div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 whitespace-nowrap" data-i18n="elements.title">Nguyên Tố Quanh Ta</h2>
+              <p class="text-sm text-slate-600 mt-1" data-i18n="elements.subtitle">
+                Nhấn vào các nguyên tố đã có profile để mở 5 khu vực khám phá chi tiết.
+              </p>
+            </div>
+
+            <!-- Bảng tuần hoàn 4 chu kì đầu -->
+            <div id="elements-grid"></div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: PORTFOLIO NGUYÊN TỐ (6 PORTFOLIO TRỐNG) -->
+        <section id="portfolio-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 scroll-mt-20">
+          <div class="space-y-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900" data-i18n="portfolio.title">Portfolio Nguyên Tố</h2>
+                <p class="text-sm text-slate-600 mt-1" data-i18n="portfolio.subtitle">
+                  Nhấn vào từng tệp hồ sơ nguyên tố bên dưới để mở Portfolio chi tiết gồm 10 mục kiến thức.
+                </p>
+              </div>
+
+              <div class="relative w-full md:w-72">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input
+                  type="text"
+                  id="portfolio-search"
+                  placeholder="Tìm kiếm trong 6 tệp Portfolio..."
+                  data-i18n-placeholder="portfolio.searchPlaceholder"
+                  class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400"
+                />
+              </div>
+            </div>
+
+            <div id="portfolios-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 pt-2"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- VIEW 2: TRANG HỒ SƠ CHI TIẾT NGUYÊN TỐ -->
+      <div id="detail-view" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 min-h-[75vh]">
+        <div id="detail-view-container"></div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-300 mt-16 border-t border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-400 text-white flex items-center justify-center">
+            <i data-lucide="atom" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p class="font-bold text-white text-sm">ChemLab THPT — Bảng Tuần Hoàn Tương Tác</p>
+            <p class="text-xs text-slate-400">Nền tảng học tập Hóa học trực quan dành cho học sinh THPT</p>
+          </div>
+        </div>
+        <p class="text-xs text-slate-400">Thực hiện bởi: Nhóm Bá khí trên từng hạt bí, lớp 10A3, THPT Lê Quý Đôn, NK 26-29</p>
+      </div>
+    </footer>
+
+    <!-- PORTFOLIO POP-UP MODAL -->
+    <div id="portfolio-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+      <div id="portfolio-modal-content" class="relative max-w-4xl w-full my-auto fade-in-up"></div>
+    </div>
+
+    <!-- LIGHTBOX MODAL XEM ẢNH -->
+    <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="relative max-w-3xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl">
+        <button
+          type="button"
+          id="lightbox-close"
+          class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-900/70 text-white flex items-center justify-center hover:bg-slate-900 cursor-pointer"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+        <img id="lightbox-img" src="" alt="Hình ảnh phóng to" class="w-full max-h-[70vh] object-contain bg-slate-100" />
+        <p id="lightbox-caption" class="p-4 text-sm text-slate-700 font-medium text-center"></p>
+      </div>
+    </div>
+
+    <!-- SCRIPTS (Thứ tự load chuẩn, hoạt động tốt cả khi mở trực tiếp file:// lẫn HTTP server) -->
+    <script defer src="js/data.js"></script>
+    <script defer src="js/storage.js"></script>
+    <script defer src="js/atom3d.js"></script>
+    <script defer src="js/components.js"></script>
+    <script defer src="js/app.js"></script>
+  </body>
+</html>
